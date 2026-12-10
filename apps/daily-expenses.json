@@ -1,4 +1,4 @@
-﻿{
+{
   "slug": "daily-expenses",
   "name": "Daily Expenses and Events Journal",
   "short": "Daily Expenses & Events",
@@ -232,7 +232,7 @@
   ],
   "direct": {
     "enabled": true,
-    "repo": "khanikatech/daily-expenses-downloads",
+    "repo": "YOUR-GITHUB-USERNAME/daily-expenses-downloads",
     "android": {
       "file": "DailyExpensesJournal.apk",
       "version": "1.0",
