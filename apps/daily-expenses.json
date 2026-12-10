@@ -1,0 +1,252 @@
+﻿{
+  "slug": "daily-expenses",
+  "name": "Daily Expenses and Events Journal",
+  "short": "Daily Expenses & Events",
+  "tagline": "Track daily expenses and income, keep an events journal, and manage household help, all in one private app.",
+  "description": [
+    "One app for your household records. Track expenses and income across cash, cards, bank and UPI, write an events journal, plan chores and important dates, and keep attendance, leave and payments for your household help.",
+    "It works offline and your records stay on your own device. Optional sign-in with Google lets you sync your phone and your PC and keep dated backups in a hidden folder of your own Google Drive."
+  ],
+  "features": [
+    "Expenses and income with categories, budgets and reports",
+    "Events journal and planner",
+    "Household help register: attendance, leave and payments",
+    "Works offline; your data stays on your device",
+    "Optional private sync and backup through your own Google Drive",
+    "Optional fingerprint, face or PIN lock"
+  ],
+  "platforms": {
+    "google_play": "",
+    "microsoft_store": "",
+    "web_subdomain": "journal"
+  },
+  "pricing": "Free for 14 days. Then choose Yearly (about ₹299 per year) or Lifetime (about ₹799 once). The price you see in the store you buy from is the price that applies.",
+  "audience": "Adults. The app is not directed at children.",
+  "updated": "2026-12-10",
+  "no": {
+    "ads": true,
+    "analytics": true,
+    "accounts": true,
+    "selling": true
+  },
+  "device_data": "Everything you type: names of household helpers, attendance, payments, holidays, planner and journal entries, expense and income records (accounts, categories, amounts, notes), receipt pictures you choose to add, your settings, and your licence or purchase status.",
+  "data": [
+    {
+      "id": "records",
+      "name": "Your records and settings",
+      "what": "Household help names, attendance, payments, journal and planner entries, expense and income records, notes, optional receipt pictures, app settings.",
+      "where": "Only on your own device, inside the app's private storage.",
+      "to_developer": false,
+      "shared_with": "Nobody",
+      "optional": false,
+      "purpose": "To provide the app's features.",
+      "retention": "Until you delete it or uninstall the app.",
+      "delete": "Delete records in the app, or clear the app's data, or uninstall."
+    },
+    {
+      "id": "drive",
+      "name": "Google sign-in, sync and backups (optional)",
+      "what": "Your Google email address (shown in Settings so you know which account is signed in), and the sync and backup copies of your records saved in the app's hidden data folder in your Google Drive. The app asks for one Google permission only: \"drive.appdata\". It cannot see your other Drive files.",
+      "where": "In your own Google Drive (hidden app folder). The sign-in token is kept on your device, encrypted by the operating system.",
+      "to_developer": false,
+      "shared_with": "Google (your own account). The developer cannot see your account, your Drive or this data.",
+      "optional": true,
+      "purpose": "Sync between your devices and dated backups, and sharing your purchase between your phone and PC.",
+      "retention": "Until you delete it. Backups older than 30 days are removed automatically.",
+      "delete": "Sign out in Settings (this also revokes the app's access), or remove the app and its hidden data at myaccount.google.com/permissions and Google Drive settings > Manage apps."
+    },
+    {
+      "id": "purchase",
+      "name": "Purchase status (subscription or lifetime)",
+      "what": "Whether your Google Play or Microsoft Store account owns the Yearly or Lifetime purchase. If you are signed in with Google, a small note (plan, store, your Google email, date) is saved in the same hidden Drive folder so your other device unlocks too.",
+      "where": "Asked from Google Play or the Microsoft Store when the app opens; a copy is kept encrypted on your device; the note is in your own Drive.",
+      "to_developer": false,
+      "shared_with": "Google Play or Microsoft Store (they process the payment). The developer does not receive your card, UPI or bank details.",
+      "optional": false,
+      "purpose": "To unlock the app after you buy.",
+      "retention": "Cached on your device until you clear the app's data.",
+      "delete": "Clear the app's data or uninstall. Purchases themselves are handled by the store you bought from."
+    },
+    {
+      "id": "trial",
+      "name": "Free-trial check: scrambled Device ID",
+      "what": "A scrambled Device ID (a one-way code made from your phone's or PC's own identifier; it cannot be turned back into that identifier), the platform (Android or Windows) and the date your free trial started.",
+      "where": "On the developer's trial server (Cloudflare Workers with Cloudflare KV storage).",
+      "to_developer": true,
+      "shared_with": "Cloudflare, which hosts the server for the developer. Not shared with anyone else.",
+      "optional": false,
+      "purpose": "To stop the free trial from being restarted by reinstalling the app or clearing its data.",
+      "retention": "Kept for as long as it is needed to prevent repeat free trials, and deleted when you ask.",
+      "delete": "Email [[EMAIL]] with your Device ID (shown in Settings > Subscription) and we will delete the record. A deleted device can start a new trial."
+    },
+    {
+      "id": "network",
+      "name": "Network address (abuse limit)",
+      "what": "When a new free trial starts, the trial server adds one to a daily counter for the network (IP) address of the request, to slow down automated abuse.",
+      "where": "On the trial server (Cloudflare KV).",
+      "to_developer": true,
+      "shared_with": "Cloudflare (hosting).",
+      "optional": false,
+      "purpose": "Abuse prevention.",
+      "retention": "The counter is deleted automatically after 48 hours.",
+      "delete": "Deleted automatically."
+    },
+    {
+      "id": "time",
+      "name": "Clock check (Android)",
+      "what": "To notice a wrongly set date, the Android app reads the current time from a Google server (www.gstatic.com). That server receives an ordinary web request from your phone, like any website visit.",
+      "where": "Not stored by the developer.",
+      "to_developer": false,
+      "shared_with": "Google (standard web request).",
+      "optional": false,
+      "purpose": "To keep the free-trial timer honest.",
+      "retention": "Nothing is stored by the developer.",
+      "delete": "Not applicable."
+    },
+    {
+      "id": "location",
+      "name": "Approximate location (optional)",
+      "what": "Only if you tap \"Use my location\" for the weather: your approximate coordinates (Android asks for approximate location only). Or a place name you type.",
+      "where": "Sent to Open-Meteo to get the weather. Not stored by the developer.",
+      "to_developer": false,
+      "shared_with": "Open-Meteo (open-meteo.com).",
+      "optional": true,
+      "purpose": "To show the weather for your area.",
+      "retention": "Not kept by the developer.",
+      "delete": "Not applicable. You can type a place name instead."
+    },
+    {
+      "id": "icons",
+      "name": "Icon search words (optional)",
+      "what": "When you search for an icon for a category, the words you type.",
+      "where": "Sent to the Iconify service. Not stored by the developer.",
+      "to_developer": false,
+      "shared_with": "Iconify (iconify.design).",
+      "optional": true,
+      "purpose": "To find matching icons.",
+      "retention": "Not kept by the developer.",
+      "delete": "Not applicable."
+    },
+    {
+      "id": "direct",
+      "name": "Direct purchases (only if you buy from the developer, not from a store)",
+      "what": "Your name, contact details, UPI payment reference, Device ID and the licence key issued to you.",
+      "where": "In the developer's private records.",
+      "to_developer": true,
+      "shared_with": "Nobody, except where the law requires (for example tax authorities).",
+      "optional": true,
+      "purpose": "To confirm your payment, issue your key and keep sales records.",
+      "retention": "As long as the law requires accounting records to be kept.",
+      "delete": "Email [[EMAIL]]. Records the law requires us to keep cannot be deleted until the legal period ends."
+    },
+    {
+      "id": "support",
+      "name": "Messages you send us",
+      "what": "Your email address and whatever you write when you contact support.",
+      "where": "In the developer's email account.",
+      "to_developer": true,
+      "shared_with": "Nobody.",
+      "optional": true,
+      "purpose": "To answer you.",
+      "retention": "Kept while we help you and for a reasonable time afterwards.",
+      "delete": "Email [[EMAIL]] and ask us to delete the conversation."
+    }
+  ],
+  "third_parties": [
+    {
+      "name": "Google (Drive, Google Play, sign-in)",
+      "role": "Optional sign-in, hidden Drive folder, Google Play purchases, clock check",
+      "url": "https://policies.google.com/privacy"
+    },
+    {
+      "name": "Microsoft Store",
+      "role": "Windows Store purchases",
+      "url": "https://privacy.microsoft.com/privacystatement"
+    },
+    {
+      "name": "Cloudflare",
+      "role": "Hosts the free-trial server and this website",
+      "url": "https://www.cloudflare.com/privacypolicy/"
+    },
+    {
+      "name": "Open-Meteo",
+      "role": "Weather (optional)",
+      "url": "https://open-meteo.com/en/terms"
+    },
+    {
+      "name": "Iconify",
+      "role": "Icon search (optional)",
+      "url": "https://iconify.design/privacy/"
+    }
+  ],
+  "permissions": [
+    {
+      "name": "Approximate location (Android)",
+      "why": "Used only when you tap \"Use my location\" to show weather. It is not stored by the developer."
+    },
+    {
+      "name": "Fingerprint, face or screen lock",
+      "why": "Used only to unlock the app on your device if you turn on the privacy lock. The app never sees your fingerprint or face; the operating system does the check."
+    },
+    {
+      "name": "Camera and pictures",
+      "why": "When you tap \"Take photo\" or \"Choose picture\" for a receipt, your phone's camera or gallery opens. The picture is shrunk and saved inside the app on your device."
+    },
+    {
+      "name": "Internet",
+      "why": "Needed only for sync and backup, purchases, the free-trial check, weather and icon search. The app works offline otherwise."
+    }
+  ],
+  "security": [
+    "Data sent over the internet uses HTTPS (encrypted in transit).",
+    "On Android, the trial timer and the cached purchase status are encrypted with a key held in the Android Keystore.",
+    "On Windows, sign-in tokens and the cached purchase status are protected with Windows' own data protection.",
+    "The app asks Google for the smallest Drive permission available (a hidden folder only the app can use).",
+    "Licence keys are checked on your device and contain no payment details."
+  ],
+  "faq": [
+    {
+      "q": "How do I restore my purchase on a new phone or PC?",
+      "a": "Open the app and tap Restore purchase on the unlock screen. Use the same Google Play or Microsoft account you bought with. If you bought on your other device, sign in with the same Google account in Settings and tap \"I already bought on my other device\"."
+    },
+    {
+      "q": "One purchase for both my phone and my PC?",
+      "a": "Yes. A purchase made in Google Play or the Microsoft Store unlocks both apps when you sign in with the same Google account in each app."
+    },
+    {
+      "q": "Where is my data?",
+      "a": "On your device. If you choose Google sign-in, sync and backup copies are in a hidden folder of your own Google Drive. See the Data Storage page."
+    },
+    {
+      "q": "Why is sync locked during the free trial?",
+      "a": "Sync, backup and restore are Premium features. They unlock when you buy Yearly or Lifetime."
+    },
+    {
+      "q": "I need a refund.",
+      "a": "Purchases are handled by Google Play or the Microsoft Store, so refunds follow their policies. Contact us if you need help and we will explain the steps."
+    },
+    {
+      "q": "How do I delete my data?",
+      "a": "See Your Rights and Data Control. In short: delete records in the app, sign out of Google, and uninstall. Email us to delete the trial record."
+    }
+  ],
+  "direct": {
+    "enabled": true,
+    "repo": "khanikatech/daily-expenses-downloads",
+    "android": {
+      "file": "DailyExpensesJournal.apk",
+      "version": "1.0",
+      "min": "Android 8.0 or newer"
+    },
+    "windows": {
+      "file": "DailyExpensesJournal-Setup.exe",
+      "version": "1.0",
+      "min": "Windows 10 or 11 (64-bit)"
+    },
+    "prices": {
+      "yearly": 299,
+      "lifetime": 799
+    },
+    "refund": "If the app does not work on your device and we cannot fix it, we refund your payment within 7 days of purchase. Write to us with your payment reference. Refunds are made to the account you paid from."
+  }
+}

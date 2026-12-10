@@ -1,0 +1,89 @@
+SELLING DIRECTLY FROM YOUR WEBSITE: DOWNLOADS, PAYMENT, KEYS
+============================================================
+PART A - PUT THE APK AND WINDOWS INSTALLER ON THE WEBSITE
+---------------------------------------------------------
+Why not inside the website? The website is for pages. Big files belong on a GitHub Release
+(free, files up to 2 GB, fast worldwide). Your Download page already points there.
+
+A1. Create the downloads repo (once per app)
+  GitHub -> New repository -> name: daily-expenses-downloads -> PUBLIC -> add a README ->
+  Create. (It must be public or strangers cannot download. It holds only the installers,
+  never your source code or private keys.)
+  Make sure "direct" -> "repo" in apps/daily-expenses.json is
+  YOUR-GITHUB-USERNAME/daily-expenses-downloads, and the file names match A3.
+
+A2. Get the two files from your build repo
+  Use the DIRECT builds, not the store builds:
+    Android: Actions -> "Build Android APK" (not "...for Google Play") -> latest green run
+             -> Artifacts -> android-apk -> unzip -> HelpRegister.apk
+    Windows: Actions -> "Build Windows installer" (not "...for Microsoft Store") ->
+             Artifacts -> windows-installer -> unzip -> the .exe
+  Never upload the Play .aab or the Store package here: they use store billing, not keys.
+
+A3. Rename and publish
+  Rename to exactly:   DailyExpensesJournal.apk   and   DailyExpensesJournal-Setup.exe
+  In the downloads repo: Releases -> Create a new release -> tag v1.0 -> title "Version 1.0"
+  -> drag both files into the box -> Publish release.
+  The website buttons now work: .../releases/latest/download/DailyExpensesJournal.apk
+  Try https://khanikatech.in/daily-expenses/download/ on your phone and PC.
+
+A4. New version later
+  Build again, rename again, make Release v1.1 with both files. "latest" moves
+  automatically; the website needs no change (edit "version" in the JSON for display).
+  Android: every update must be signed with the SAME key (your GitHub secrets keep it the
+  same) or phones refuse the update. Keep your keystore backed up.
+
+A5. What buyers will see (be honest on the page; it already is)
+  Android: "install unknown apps" permission and a Play Protect notice.
+  Windows: SmartScreen "Windows protected your PC" -> More info -> Run anyway.
+  A paid code-signing certificate removes the Windows warning (~USD 100-300 a year); optional
+  later. Stores avoid both warnings, so keep offering the store versions as well.
+
+PART B - HOW A DIRECT SALE WORKS
+--------------------------------
+1. Customer downloads and installs; the 14-day trial starts.
+2. Customer opens khanikatech.in/daily-expenses/buy/ (or the app's own payment page), pays
+   by UPI to your UPI ID, then sends you: Device ID + UPI reference + name.
+3. You check the money in your bank/UPI app (never trust a screenshot alone).
+4. You make the key (Part C) and send it.
+5. Customer pastes it in Settings > Subscription > Activate.
+
+PART C - MAKING AND SENDING A KEY (about 1 minute per sale)
+-----------------------------------------------------------
+One-time setup (you do this once, on your own PC):
+  1. Install Node.js (nodejs.org, LTS version).
+  2. Keep a copy of the app project on your PC (the repo folder).
+  3. Open it in a terminal and run once:  node tools/license-tool.js init
+     It creates license-private.json (your SECRET signing key) and prints the public key
+     that goes in index.html (LIC.pub). NEVER upload license-private.json anywhere; back it
+     up on a pen drive and in a private place. Whoever has it can make free keys. If you lose
+     it, you cannot make keys that match the apps you already shipped.
+Each sale:
+  1. Double-click  tools\Issue-Key.bat  (or run: node tools/license-tool.js desk)
+  2. Answer the four questions: customer name, Device ID (copy it exactly from their
+     message), plan (yearly or lifetime), start date (Enter = today).
+  3. It prints a READY-TO-SEND MESSAGE containing the key and activation steps, and also
+     saves it in the folder keys-to-send. Copy it into email or WhatsApp. Done.
+  4. Every key is also logged in license-issued.csv (your sales register: date, name, plan,
+     expiry, device). Keep it private and back it up. Your accountant will want it.
+Renewal of a yearly plan: run again with the same Device ID; give the day after the old key
+  ends as the start date.
+Customer changed phone/PC: their Device ID changed. Confirm it is really them, then issue a
+  key for the new ID (their old one stops working on the old device only).
+Check a key someone shows you:  node tools/license-tool.js verify HR1.xxxx.yyyy
+Wrong key given? Just issue another; the old one only works on that device anyway.
+
+PART D - THINGS TO KEEP ORDERLY (not legal advice; ask an accountant)
+---------------------------------------------------------------------
+* Keep the sales register and UPI statements. GST registration may apply once your yearly
+  turnover crosses the limit; invoices may be needed.
+* Edit the refund wording on the Buy page to what you will actually do.
+* A customer's name, Device ID and UPI reference are personal data: already disclosed on the
+  Data Collected page; delete on request when the law allows.
+
+PART E - LATER: AUTOMATIC KEYS (optional)
+-----------------------------------------
+Manual keys suit tens of sales a month. For automatic delivery you would add a payment
+gateway (Razorpay or similar) plus a small server that issues the key after payment. That
+needs a business-grade setup (and the private signing key on a server), so I suggest doing
+it only after the manual process proves there are enough buyers. I can build it then.

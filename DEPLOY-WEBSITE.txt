@@ -1,0 +1,104 @@
+PUT khanikatech.in ONLINE: STEP BY STEP
+=======================================
+Result:
+  https://khanikatech.in/                         home (all your apps)
+  https://khanikatech.in/daily-expenses/          app page: Download, Buy, Privacy, Data Safety,
+                                                  Data Collected, Data Storage, Your Rights, Support
+  https://journal.khanikatech.in/                 web version of the app
+  support@khanikatech.in                          your support email (free forwarding to Gmail)
+Cost: Rs 0 beyond the domain. HTTPS is free and automatic.
+Words: "repo" = a project folder on GitHub. "DNS" = the address book of your domain.
+
+STEP 0 - Two free accounts (skip what you have)
+  github.com (sign up) and cloudflare.com (sign up). Note your GitHub user name.
+
+STEP 1 - Fill in your details (10 minutes)
+  Open site/site.json in Notepad. Domain, site name and email are already set for
+  khanikatech.in. Change:  "owner" (your legal name), "upi_id", "upi_payee" (your UPI ID and
+  the name on it), "whatsapp" (digits with country code, e.g. 919876543210, or leave ""),
+  "country", "address" (optional).
+  Open site/apps/daily-expenses.json: set "direct" -> "repo" to
+  YOUR-GITHUB-USERNAME/daily-expenses-downloads  (you create it in STEP 7), check prices and
+  the refund wording ("refund": what you will honestly do).
+
+STEP 2 - Create the website repo
+  GitHub -> "+" -> New repository -> name: website -> Public -> Create.
+  Click "uploading an existing file", drag in the CONTENTS of the site folder (site.json,
+  build.py, apps, static, .github, DEPLOY-WEBSITE.txt). The hidden .github folder must go in
+  too (Windows: View -> Show hidden items). Commit.
+  Repo -> Settings -> Pages -> Source: GitHub Actions.
+  Repo -> Actions -> "Deploy website" -> wait for the green tick (1 minute).
+
+STEP 3 - Move your DNS to Cloudflare (recommended; gives free email forwarding)
+  1. Cloudflare -> Add a site -> khanikatech.in -> Free plan.
+  2. Cloudflare shows two nameservers (e.g. anna.ns.cloudflare.com). Go to the company
+     where you bought the domain -> Domain -> Nameservers -> "Custom" -> paste both -> Save.
+     (.in domains can take from 1 hour up to 24 hours.) Cloudflare emails you when active.
+  If you prefer to keep DNS at your registrar, add the same records there instead.
+
+STEP 4 - Add the DNS records (Cloudflare -> DNS -> Records)
+  Remove any old A/AAAA/CNAME records for khanikatech.in and www. Then add:
+    Type  Name     Value                      Proxy
+    A     @        185.199.108.153            DNS only (grey cloud)
+    A     @        185.199.109.153            DNS only
+    A     @        185.199.110.153            DNS only
+    A     @        185.199.111.153            DNS only
+    CNAME www      YOURUSERNAME.github.io     DNS only
+    CNAME journal  YOURUSERNAME.github.io     DNS only
+  (YOURUSERNAME = your GitHub user name, nothing else.)
+
+STEP 5 - Tell GitHub the domain
+  Repo "website" -> Settings -> Pages -> Custom domain: khanikatech.in -> Save.
+  Wait for "DNS check successful", then tick "Enforce HTTPS" (can take up to a few hours).
+  Open https://khanikatech.in/ . The site's own CNAME file is already included.
+  Safety: GitHub profile picture -> Settings -> Pages -> Add a domain -> khanikatech.in; add
+  the TXT record it shows in Cloudflare DNS. This stops others claiming your domain.
+
+STEP 6 - Free email: support@khanikatech.in
+  Cloudflare -> your domain -> Email -> Email Routing -> Get started. Create address
+  "support" -> forward to your Gmail; verify the Gmail by the email Cloudflare sends.
+  Accept the MX/TXT records it offers to add. Test by mailing support@khanikatech.in.
+  To REPLY as support@khanikatech.in from Gmail: Gmail -> Settings -> Accounts -> "Send mail
+  as" -> Add another email address (it needs an SMTP server; a free Zoho Mail or Brevo
+  account is the simple way, or simply reply from Gmail).
+
+STEP 7 - Where your downloads live (APK and Windows installer)  <- see DIRECT-SALES-AND-KEYS.txt
+  You do NOT put the big files inside the website. Put them on a GitHub "Release" in a
+  second repo; the website's Download buttons point there. Full steps are in that file.
+
+STEP 8 - The web version of the app at journal.khanikatech.in
+  1. DNS record "journal" is already added in STEP 4.
+  2. App repo (the one with index.html) -> Settings -> Pages -> Source: GitHub Actions ->
+     Custom domain: journal.khanikatech.in -> Save -> Enforce HTTPS.
+  3. index.html already contains links.site, privacyUrl and the support email for your
+     domain. Fill links.play and links.store when the apps are live. Commit.
+  4. Open https://journal.khanikatech.in/ . By default the browser gets the 14-day trial, then
+     shows "Get the app" (change LIC.webMode: 'trial' / 'block' / 'free').
+  Note: GitHub Pages allows one custom domain per repo. Each future app's web version =
+  its own repo + its own subdomain (budget.khanikatech.in, ...).
+
+STEP 9 - Use the links in Google and Microsoft
+  Privacy policy URL:  https://khanikatech.in/daily-expenses/privacy/
+  Support:             https://khanikatech.in/daily-expenses/support/  (email support@khanikatech.in)
+  Google Play Console -> App content -> Privacy policy; Data safety form -> copy answers from
+     /data-safety/ and /data-collected/.
+  Microsoft Partner Center -> Properties -> Privacy policy URL and support contact.
+  Google Cloud -> OAuth consent screen -> Application home page https://khanikatech.in/ ,
+     privacy link, Authorized domain khanikatech.in. Google will ask you to prove you own
+     the domain: Google Search Console -> Add property -> khanikatech.in -> add the TXT
+     record in Cloudflare.
+
+STEP 10 - Add your next app later
+  Copy apps/daily-expenses.json -> apps/new-app.json, edit, commit. Its Download, Buy,
+  Privacy, Data Safety... pages appear automatically at khanikatech.in/new-app/ . If it is
+  not sold directly, set "direct": {"enabled": false}.
+
+CHANGING THINGS: edit the file on GitHub (pencil icon), Commit; live in ~1 minute.
+Update the "updated" date when what you collect changes.
+The legal text is a careful DRAFT, not legal advice: have a lawyer read it once.
+
+TROUBLESHOOTING
+  DNS check fails: wait; make sure old records are gone and clouds are grey (DNS only).
+  HTTPS box greyed: wait up to 24 h, re-save the custom domain.
+  404: Settings -> Pages -> Source must be "GitHub Actions"; check the Actions run is green.
+  Unstyled page: you opened the file from disk; use the real address.
