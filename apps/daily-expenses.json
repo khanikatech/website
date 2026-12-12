@@ -232,7 +232,7 @@
   ],
   "direct": {
     "enabled": true,
-    "repo": "YOUR-GITHUB-USERNAME/daily-expenses-downloads",
+    "repo": "khanikatech/daily-expenses-downloads",
     "android": {
       "file": "DailyExpensesJournal.apk",
       "version": "1.0",
