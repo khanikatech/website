@@ -23,3 +23,11 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--mut);font-size:14px}
 footer a{margin-right:12px}
 @media(max-width:560px){body{font-size:16px}h1{font-size:25px}}
+
+@media print{header.top,footer,nav.sub,.btn,.box{display:none!important}body{background:#fff;color:#000;font-size:12pt}details{break-inside:avoid}details>*{display:block}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+
+figure.shot{display:flex;gap:18px;align-items:flex-start;margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);break-inside:avoid}
+figure.shot img{width:240px;max-width:42%;height:auto;border-radius:10px;border:1px solid var(--line);flex:none}
+figure.shot figcaption{font-size:15px}figure.shot ol{padding-left:22px;margin:.4em 0 0}figure.shot li{margin:.35em 0}
+@media(max-width:560px){figure.shot{flex-direction:column}figure.shot img{width:100%;max-width:300px;align-self:center}}
+@media print{figure.shot{border:1px solid #bbb}figure.shot img{width:200px}}

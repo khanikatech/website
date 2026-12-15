@@ -248,5 +248,285 @@
       "lifetime": 799
     },
     "refund": "If the app does not work on your device and we cannot fix it, we refund your payment within 7 days of purchase. Write to us with your payment reference. Refunds are made to the account you paid from."
-  }
+  },
+  "guide": [
+    {
+      "id": "start",
+      "title": "1. Getting started",
+      "intro": "Daily Expenses and Events Journal keeps three kinds of records in one app: your Money (expenses and income), your Events Journal and Planner, and your Household help (attendance and payments). Everything is stored on your own device.",
+      "steps": [
+        "Install the app (Android: open the downloaded APK; Windows: run the installer) and open it.",
+        "Connect to the internet once. The app starts your <b>14-day free trial</b> and shows a small \"Free trial · N days left\" label.",
+        "Use the buttons at the bottom (Money, Events Journal, Household, Holiday, Reports, Settings) to move around. Some sections show small tabs under the buttons, for example Money has Dashboard, Records and Accounts.",
+        "Your records are saved automatically on your device. There is no account to create."
+      ]
+    },
+    {
+      "id": "money",
+      "title": "2. Money: expenses and income",
+      "intro": "Open <b>Money</b>. The first time, the app asks you to set up your money records.",
+      "steps": [
+        "Choose <b>Start with default accounts</b> to begin quickly, or add your own accounts (for example Cash, Bank, UPI, Credit card) under <b>Money > Accounts</b> with <b>＋ Add an account</b>. You can give each an opening balance.",
+        "To add a record, tap <b>− Expense</b> or <b>+ Income</b>.",
+        "Fill in the amount, choose the category, pick the date and time, choose the account, and add details if you want. There is a small calculator, and <b>Use this total as the amount</b> copies its result into the amount box.",
+        "To keep a receipt, tap <b>📷 Take photo</b> or <b>🖼️ Choose picture</b>. The picture is shrunk and saved inside the app on your device.",
+        "Tap <b>Save</b>, or <b>Save and add another</b> to enter several in a row.",
+        "Need a new category? Tap <b>＋ New category</b> while adding, or manage them in <b>Settings > Categories</b> (you can rename, add sub-categories, and mark unused ones)."
+      ],
+      "shots": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "records",
+      "title": "3. Finding, editing and reviewing records",
+      "steps": [
+        "<b>Money > Dashboard</b> shows this month's totals. Use ◀ and ▶ to change month and <b>Back to this month</b> to return.",
+        "<b>Money > Records</b> lists every entry. Use the filters (dates, category, account, text) to narrow the list, and <b>Clear filters</b> to reset.",
+        "Tap a record to edit or delete it.",
+        "<b>Reports</b> (bottom button) gives summaries. Use <b>Print or save as PDF</b> to make a PDF, or <b>Show as CSV</b> / <b>Download CSV</b> to open the data in Excel.",
+        "<b>Settings > Monthly budgets</b>: add a budget for a category, and the app shows how much of it is used."
+      ],
+      "shots": [
+        "records",
+        "reports",
+        "budgets"
+      ]
+    },
+    {
+      "id": "household",
+      "title": "4. Household help: people, attendance and payments",
+      "intro": "Use this for a house-maid, milkman, cook, driver or any helper.",
+      "steps": [
+        "Open <b>Household > People</b> and tap <b>Add a house-maid, milkman or helper</b>. Enter the name, role, rate and optional phone number, then <b>Add person</b>.",
+        "<b>Household > Attendance</b>: choose the person and month, then mark each day. <b>Mark all working days present</b> fills the month in one tap, and <b>Edit attendance</b> changes a day. Use <b>Notes for a day</b> for remarks.",
+        "<b>Household > Payments</b>: tap <b>Record a payment</b> to save salary or advance. Use <b>Add extra work</b> for extra work done, and check <b>Payment history</b> at any time.",
+        "<b>Holiday</b>: add holidays one by one with <b>Add holiday</b>, or <b>Add all Sundays</b> for the year. You can also attach a holiday list document and download the list."
+      ],
+      "shots": [
+        "attendance",
+        "holidays"
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "5. Events Journal and Planner",
+      "steps": [
+        "<b>Events Journal > Journal</b>: tap <b>Add to journal</b>, choose a category, write what happened, and tap <b>Save entry</b>. You can search old entries.",
+        "<b>Events Journal > Planner</b>: tap to add a chore, event or important date. Set the time and repeat if needed. A number badge shows what is due.",
+        "Manage the lists of journal categories and planner types in <b>Settings > Journal categories</b> and <b>Planner types</b>."
+      ],
+      "shots": [
+        "journal",
+        "planner"
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "6. Settings you may like",
+      "steps": [
+        "<b>Appearance</b>: theme, colours, fonts and text size. <b>Buttons, colours and layout</b> changes the add-record buttons.",
+        "<b>Currency format</b> and <b>Date and time format</b>: symbol, decimals, digit grouping (Indian or international), date and time style, first day of the week.",
+        "<b>Dashboard, clock and weather</b>: choose the cards you want and set your place for the weather. Weather is optional and uses only your approximate area.",
+        "<b>App lock</b>: set a PIN (4 to 6 digits) and, if your device supports it, fingerprint or face unlock. Choose how soon it locks again.",
+        "<b>App name and logo</b>: put your own name or logo at the top."
+      ],
+      "shots": [
+        "settings1",
+        "settings2"
+      ]
+    },
+    {
+      "id": "backup",
+      "title": "7. Backup, restore and Google sync (Premium)",
+      "intro": "Backup and sync are Premium features. They unlock when you buy Yearly or Lifetime.",
+      "steps": [
+        "<b>Backup and restore</b> (Settings): save your records to a file and keep it somewhere safe, such as a pen drive or your email. Use <b>Restore</b> to bring a backup back, for example on a new phone.",
+        "<b>Google account, sync and backup</b>: tap <b>Sign in with Google</b> to keep your phone and PC in step, and to keep dated backups in a hidden folder of your own Google Drive. The app can see only that folder. <b>Sync Money now</b> and <b>Sync Household now</b> start a sync. <b>Sign out</b> stops it.",
+        "If the trial has ended and you have not subscribed yet, tap <b>Save my data to a file</b> on the payment page. Your records are never deleted."
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "8. Buying and activating your licence",
+      "steps": [
+        "Open <b>Settings > Subscription</b>. Your <b>Device ID</b> is shown there (it looks like C334-9579-4BB0-F177). Tap <b>Copy</b>.",
+        "If you bought from <b>Google Play</b> or the <b>Microsoft Store</b>, tap <b>Subscribe</b> or <b>Buy Lifetime</b> and use <b>Restore purchase</b> on a new device. No key is needed.",
+        "If you bought <b>from our website</b>, pay by UPI, then send your Device ID and the UPI reference to support@khanikatech.in (or the WhatsApp number on the Buy page). We send you a licence key.",
+        "Copy the <b>whole key</b>, from <b>HR1.</b> to the end. Open <b>Settings > Subscription</b> (or the trial-ended page), paste it into <b>Licence key</b> and tap <b>Activate</b>.",
+        "A website key works on <b>one device only</b>. For a new phone or PC, write to us and we will help.",
+        "A purchase from either store unlocks the Android and Windows apps if you sign in with the same Google account in both and tap <b>I already bought on my other device</b>."
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "9. Tips for safe use",
+      "steps": [
+        "Back up regularly, and always before changing phone.",
+        "Keep your phone's date and time on <b>automatic</b>. If it looks wrong, the app asks you to fix it.",
+        "Write your Device ID and key in a safe place.",
+        "Updating the app keeps your records. Install the new file over the old one."
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "10. Questions and problems",
+      "faq": [
+        {
+          "q": "The app says it needs the internet.",
+          "a": "The free trial starts only once the app has contacted our trial server. Connect to the internet and tap Try again."
+        },
+        {
+          "q": "\"That licence key is not genuine\".",
+          "a": "Copy the whole key again, from HR1. to the very end, without spaces cut off. If it still fails, email us the key and your Device ID."
+        },
+        {
+          "q": "The key says it is for another device.",
+          "a": "Keys are made for one Device ID. Send us the Device ID shown on this device."
+        },
+        {
+          "q": "The date and time message appears.",
+          "a": "Turn on Automatic date and time in your device settings, connect to the internet, and tap Try again."
+        },
+        {
+          "q": "Android will not install the APK.",
+          "a": "Allow your browser or Files app to install unknown apps. If Play Protect warns, choose More details, then Install anyway."
+        },
+        {
+          "q": "Windows shows 'Windows protected your PC'.",
+          "a": "Click More info, then Run anyway. This appears for small publishers."
+        },
+        {
+          "q": "How do I move to a new phone?",
+          "a": "Make a backup (or sign in with Google and sync), install the app on the new phone, restore, and write to us for a key for the new Device ID."
+        },
+        {
+          "q": "Where is my data?",
+          "a": "On your device. Only if you choose Google sign-in, backup copies are also in a hidden folder of your own Google Drive."
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "11. Help",
+      "intro": "Email support@khanikatech.in with your device (Android or Windows), the app version and what went wrong. Never send passwords."
+    }
+  ],
+  "guide_shots": [
+    {
+      "img": "settings1",
+      "title": "Settings: look and feel",
+      "items": [
+        "App name and logo: put your own name or logo at the top",
+        "Appearance: theme, colours, fonts and text size",
+        "Dashboard, clock and weather: choose the cards and set your place for the weather",
+        "Buttons, colours and layout: change the add-record buttons",
+        "Currency format: symbol, decimals, Indian or international digit grouping",
+        "Date and time format and first day of the week"
+      ]
+    },
+    {
+      "img": "settings2",
+      "title": "Settings: money, privacy and backup",
+      "items": [
+        "Categories: add, rename and organise expense and income categories",
+        "Monthly budgets: set a limit for a category",
+        "App lock: PIN, fingerprint or face unlock",
+        "Google Drive sync: sign in with Google to sync and back up (Premium)",
+        "Backup and restore: save your records to a file and bring them back (Premium)",
+        "Import and reset: bring records from a file, or erase data"
+      ]
+    },
+    {
+      "img": "budgets",
+      "title": "Money: monthly budgets on the Dashboard",
+      "items": [
+        "Monthly budgets card on the Dashboard",
+        "Spent so far of the budget you set",
+        "Green bar = within budget, red bar = over budget, with the amount over",
+        "Amount left and the share of the budget used",
+        "+ Income (green) and − Expense (red) buttons"
+      ]
+    },
+    {
+      "img": "attendance",
+      "title": "Household: attendance",
+      "items": [
+        "Choose the person",
+        "Choose the month (11-2026 means November 2026)",
+        "Month totals: days present, half days, absent and holidays",
+        "Edit attendance: unlocks the calendar to change days",
+        "The calendar: tap a day to mark present, half day or absent",
+        "A day marked Present, with a note icon and the pay for that day"
+      ]
+    },
+    {
+      "img": "holidays",
+      "title": "Holiday: add holidays and the holiday list",
+      "items": [
+        "Date of the holiday (dd-mm-yyyy)",
+        "Add holiday",
+        "Add all Sundays of the year",
+        "Attach your official holiday list (PDF, picture, Word or Excel)"
+      ]
+    },
+    {
+      "img": "reports",
+      "title": "Reports",
+      "items": [
+        "Choose the report (for example By category)",
+        "Pick an account, or All Accounts",
+        "Active filters; Show all clears them",
+        "Type (Expenses only, Income only, both) and Category",
+        "Choose the dates, or Custom dates",
+        "The report table. Print or save as PDF, or show it as CSV"
+      ]
+    },
+    {
+      "img": "records",
+      "title": "Money: records list",
+      "items": [
+        "Account tabs: All Accounts, Cash, Card, Bank A/c, UPI",
+        "Type and Category filters",
+        "Search the details and category text",
+        "Choose the dates, or Custom dates",
+        "Totals for the filter: number of records, income, expenses and net",
+        "One record: tap to edit or delete"
+      ]
+    },
+    {
+      "img": "journal",
+      "title": "Events Journal: Journal",
+      "items": [
+        "Add to journal: tap Show to open the entry form",
+        "Search your journal",
+        "Filter by category and year",
+        "Entries: the list, newest first",
+        "Edit or Delete an entry"
+      ]
+    },
+    {
+      "img": "planner",
+      "title": "Events Journal: Planner",
+      "items": [
+        "Add a chore, event or date: tap Show to open the form",
+        "Show: choose which kind of entries to list (for example Important dates)",
+        "An entry with its time, date and days to go",
+        "Save to journal, Edit or Delete"
+      ]
+    },
+    {
+      "img": "dashboard",
+      "title": "Money: Dashboard",
+      "items": [
+        "Dashboard, Records and Accounts tabs",
+        "Account tabs: see all accounts together or one at a time",
+        "Change month with the arrows; Back to this month returns to now",
+        "Monthly balance: previous balance, income, expenses and closing balance",
+        "Closing balance of each account",
+        "Monthly summary by category (Expenses or Income) as a chart",
+        "+ Income (green) and − Expense (red) buttons"
+      ]
+    }
+  ]
 }

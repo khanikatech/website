@@ -13,13 +13,14 @@ PAGES = [('', 'Overview'), ('privacy', 'Privacy Policy'), ('data-safety', 'Data 
          ('data-collected', 'Data Collected'), ('data-storage', 'Data Storage'),
          ('user-rights', 'Your Rights'), ('support', 'Support')]
 DIRECT_PAGES = [('download', 'Download'), ('buy', 'Buy')]
+GUIDE_PAGE = [('guide', 'User Guide')]
 written = []
 
 def shell(title, body, path, desc='', app=None, cur=''):
     nav = ''
     if app:
         nav = '<nav class="sub" aria-label="App pages">' + ''.join(
-            f'<a href="/{app["slug"]}/{p+"/" if p else ""}"{" class=on" if p == cur else ""}>{n}</a>' for p, n in (PAGES[:1] + (DIRECT_PAGES if app.get("direct", {}).get("enabled") else []) + PAGES[1:])) + '</nav>'
+            f'<a href="/{app["slug"]}/{p+"/" if p else ""}"{" class=on" if p == cur else ""}>{n}</a>' for p, n in (PAGES[:1] + (GUIDE_PAGE if app.get("guide") else []) + (DIRECT_PAGES if app.get("direct", {}).get("enabled") else []) + PAGES[1:])) + '</nav>'
     full = f'{title} | {S["site_name"]}' if title != S['site_name'] else title
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{e(desc or S["tagline"])}">
@@ -172,7 +173,7 @@ def page_download(a):
 <li>If Windows shows "Windows protected your PC", click <b>More info &rarr; Run anyway</b>. This appears for small publishers whose installers are not yet widely downloaded.</li>
 <li>Follow the steps, then open <b>{e(a["name"])}</b> from the Start menu.</li></ol>
 <h2>Using it</h2><p>You get 14 days free. To continue, see <a href="/{a["slug"]}/buy/">Buy</a>. Each key works on one device. Your records stay on your device either way.</p>
-<h2>Updates</h2><p>Download the newest file from this page and install it over the old one. Your records are kept.</p>'''
+<h2>After installing</h2><p>Read the <a href="/{a["slug"]}/guide/">User Guide</a> for a quick start.</p><h2>Updates</h2><p>Download the newest file from this page and install it over the old one. Your records are kept.</p>'''
     put(f'/{a["slug"]}/download/', shell('Download - ' + a['name'], b, f'/{a["slug"]}/download/', f'Download {a["name"]} for Android and Windows', a, 'download'))
 
 def page_buy(a):
@@ -192,16 +193,35 @@ def page_buy(a):
 <li><b>Send us your Device ID and UTR</b> by email or WhatsApp. We check the payment and send your key, usually within a few hours on working days.</li></ol>
 <p><a class="btn" href="{e(mailto)}">Email payment details</a>{wa}</p>
 <h2>Activate</h2><p>Paste the whole key (starting <code>HR1.</code>) in Settings &rarr; Subscription (or on the trial-ended page) and tap <b>Activate</b>.</p>
-<h2>Good to know</h2><ul><li>A key works on <b>one device</b> only. New phone or PC? Write to us and we will help.</li>
+<p>New to the app? Read the <a href="/{a["slug"]}/guide/">User Guide</a>.</p><h2>Good to know</h2><ul><li>A key works on <b>one device</b> only. New phone or PC? Write to us and we will help.</li>
 <li>Bought from Google Play or Microsoft Store instead? You do not need a key. Use <b>Restore purchase</b> in the app.</li>
 <li>We keep your name, Device ID, UPI reference and key for sales records. See the <a href="/{a["slug"]}/data-collected/">data page</a>.</li></ul>
 <h2>Refund</h2><p>{T(d["refund"])}</p><p class="meta">Questions? <a href="/{a["slug"]}/support/">Support</a>.</p>'''
     put(f'/{a["slug"]}/buy/', shell('Buy - ' + a['name'], b, f'/{a["slug"]}/buy/', f'Buy a licence for {a["name"]}', a, 'buy'))
 
+def page_guide(a):
+    b = head(a, 'User Guide', f'How to set up and use {a["name"]}, step by step.')
+    b += f'<p><a class="btn alt" href="/{a["slug"]}/User-Guide.pdf">Download as PDF</a></p><div class="box"><b>Contents:</b> ' + ' &middot; '.join(f'<a href="#{s["id"]}">{e(s["title"].split(". ",1)[-1])}</a>' for s in a['guide']) + '</div>'
+    for s in a['guide']:
+        b += f'<h2 id="{s["id"]}">{e(s["title"])}</h2>'
+        if s.get('intro'): b += f'<p>{s["intro"]}</p>'
+        if s.get('steps'): b += '<ol>' + ''.join(f'<li>{x}</li>' for x in s['steps']) + '</ol>'
+        for sh in s.get('shots', []):
+            m = next(x for x in a['guide_shots'] if x['img'] == sh)
+            b += f'<figure class="shot"><img src="/{a["slug"]}/guide/img/{sh}.jpg" alt="{e(m["title"])}" width="420" height="933" loading="lazy"><figcaption><b>{e(m["title"])}</b><ol>' + ''.join(f'<li>{e(i)}</li>' for i in m['items']) + '</ol></figcaption></figure>'
+        for f in s.get('faq', []): b += f'<details><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>'
+    b += f'<p class="meta">Menu names may look slightly different in newer versions. Need help? <a href="/{a["slug"]}/support/">Support</a>.</p>'
+    put(f'/{a["slug"]}/guide/', shell('User Guide - ' + a['name'], b, f'/{a["slug"]}/guide/', f'User guide for {a["name"]}', a, 'guide'))
+
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 shutil.copy(f'{H}/static/style.css', OUT + '/style.css')
 for a in APPS:
     for f in (page_index, page_privacy, page_safety, page_collected, page_storage, page_rights, page_support): f(a)
+    if a.get('guide'):
+        page_guide(a)
+        pdf = f'{H}/static/User-Guide-{a["slug"]}.pdf'
+        if os.path.isdir(f'{H}/static/guide'): shutil.copytree(f'{H}/static/guide', f'{OUT}/{a["slug"]}/guide/img', dirs_exist_ok=True)
+        if os.path.exists(pdf): shutil.copy(pdf, f'{OUT}/{a["slug"]}/User-Guide.pdf')
     if a.get('direct', {}).get('enabled'): page_download(a); page_buy(a)
 cards = ''.join(f'<div class="card"><h3 style="margin-top:0"><a href="/{a["slug"]}/">{e(a["name"])}</a></h3><p>{T(a["tagline"])}</p><p><a href="/{a["slug"]}/privacy/">Privacy</a> &middot; <a href="/{a["slug"]}/support/">Support</a></p></div>' for a in APPS)
 put('/', shell(S['site_name'], f'<h1>{e(S["site_name"])}</h1><p class="lead">{e(S["tagline"])}</p><h2>Apps</h2><div class="grid">{cards}</div>', '/'))
