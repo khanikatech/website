@@ -235,12 +235,12 @@
     "repo": "khanikatech/daily-expenses-downloads",
     "android": {
       "file": "DailyExpensesJournal.apk",
-      "version": "1.0",
+      "version": "1.0.1",
       "min": "Android 8.0 or newer"
     },
     "windows": {
       "file": "DailyExpensesJournal-Setup.exe",
-      "version": "1.0",
+      "version": "1.0.1",
       "min": "Windows 10 or 11 (64-bit)"
     },
     "prices": {
