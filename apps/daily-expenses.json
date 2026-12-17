@@ -22,7 +22,7 @@
   },
   "pricing": "Free for 14 days. Then choose Yearly (about ₹299 per year) or Lifetime (about ₹799 once). The price you see in the store you buy from is the price that applies.",
   "audience": "Adults. The app is not directed at children.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-17",
   "no": {
     "ads": true,
     "analytics": true,
@@ -235,12 +235,12 @@
     "repo": "khanikatech/daily-expenses-downloads",
     "android": {
       "file": "DailyExpensesJournal.apk",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min": "Android 8.0 or newer"
     },
     "windows": {
       "file": "DailyExpensesJournal-Setup.exe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min": "Windows 10 or 11 (64-bit)"
     },
     "prices": {
